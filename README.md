@@ -10,8 +10,13 @@ executable code, callouts, or math.
 
 ## Prerequisites
 
-- **Hugo** `0.108.0` (extended) — matches the version pinned in CI
-  (`.github/workflows/cd.yaml`). Newer Hugo drops the SCSS API the theme uses.
+- **Hugo** `0.172.x` (extended) — matches the version pinned in CI
+  (`.github/workflows/cd.yaml`). The theme needs at least `0.158.0`.
+  `brew install hugo` gives the latest release.
+- **Dart Sass** — the theme compiles its SCSS with it, and Hugo runs it as
+  an external program. Install the standalone release from
+  [sass/dart-sass](https://github.com/sass/dart-sass/releases) and put its
+  `sass` on your `PATH` (CI pins the version in `cd.yaml`).
 - **Quarto** `1.10.x` — only needed for `.qmd` notes.
 - **Python 3 + Jupyter** (`pip install jupyter`) — only needed if a `.qmd`
   note runs Python code chunks.
@@ -56,8 +61,10 @@ Open the printed `http://localhost:<port>/` URL.
    syntax-highlighted code (they do **not** execute).
    ```
 
-   > Math (`$$...$$`) is already enabled site-wide via `[params.math]` in
-   > `config.toml` — no per-note flag needed.
+   > Math works in any note with no per-note flag: `$$...$$` or `\[...\]`
+   > for display, `\(...\)` for inline. Hugo turns it into HTML at build
+   > time (the passthrough setting in `config.toml`), and KaTeX's stylesheet
+   > loads only on pages that contain math.
 
 3. Preview: `hugo server -D`, then open the note under `/note/my-note/`.
 
@@ -131,3 +138,22 @@ real content.
   `public/` to the `gh-pages` branch. Generated output (`public/`,
   `resources/`, `.quarto/`, `_freeze/`, and Quarto's `.md` from a `.qmd`) is
   gitignored and rebuilt by CI.
+
+## Theme customizations
+
+`themes/anatole/` is an unmodified copy of Anatole
+[v1.21.0](https://github.com/lxndrblz/anatole/releases/tag/v1.21.0). Don't
+edit it. Hugo uses a file in the site's `layouts/` instead of the theme's file
+at the same path, so site changes live there:
+
+| File | Change from the theme |
+|------|-----------------------|
+| `layouts/index.html` | UMass Amherst web ring below the homepage |
+| `layouts/partials/head.html` | Homepage title is the page title alone; `og:image` from the page's `image`, cropped to 1200×627 |
+| `layouts/partials/schema.html` | Homepage structured data is a WebSite + Person graph |
+| `layouts/partials/sidebar.html` | Photo alt text is the author's name; the site title is never an `<h1>` |
+| `assets/css/styles.css` | Site styles, including the inline `code` background the theme dropped |
+
+To update the theme, replace `themes/anatole/` with the new release, then
+compare each file above against the theme's new version of it and carry over
+upstream changes.

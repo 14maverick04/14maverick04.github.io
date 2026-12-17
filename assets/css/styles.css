@@ -1,3 +1,18 @@
 * {
 font-family: "Fira Mono", "JetBrains Mono", "Menlo", "Consolas", "Monaco", "Source Code Pro", "Lucida Console", "Courier New", monospace;
 }
+
+/* Inline `code` background. Anatole 1.21 dropped it (upstream #507); this
+   brings back the 1.13 look for inline code only, not code blocks. */
+.post__content :not(pre) > code {
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.theme--light .post__content :not(pre) > code {
+  background-color: #eee;
+  border: 1px solid #eee;
+}
+.theme--dark .post__content :not(pre) > code {
+  background-color: #464646;
+  border: 1px solid #464646;
+}

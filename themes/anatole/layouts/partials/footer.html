@@ -1,11 +1,27 @@
+{{- $authorName := "" -}}
+{{- with .context.Site.Params.author -}}
+  {{- if reflect.IsMap . -}}
+    {{- with .name -}}
+      {{- $authorName = . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $authorName = . -}}
+  {{- end -}}
+{{- end -}}
 <footer class="footer footer__{{ .footerClassModifier }}">
-  <ul class="footer__list">
+  <ul
+    class="footer__list {{ with .context.Site.Params.doNotLoadAnimations }}
+      .
+    {{ else }}
+      animated fadeInDown
+    {{ end }}"
+  >
     <li class="footer__item">
       &copy;
       {{ if isset .context.Site.Params "copyright" }}
         {{ replace .context.Site.Params.copyright "{{ YEAR }}" (now.Format "2006") | markdownify }}
       {{ else }}
-        {{ .context.Site.Params.author }}
+        {{ $authorName }}
         {{ now.Format "2006" }}
       {{ end }}
     </li>
@@ -25,11 +41,3 @@
     {{ end }}
   </ul>
 </footer>
-{{- partial "medium-zoom.html" .context -}}
-{{- partial "math.html" .context -}}
-{{- if (hasPrefix .context.Site.GoogleAnalytics "G-") -}}
-  {{- template "_internal/google_analytics.html" .context -}}
-{{- end -}}
-{{- if and (hugo.IsProduction) (.context.Site.Params.gtagId) -}}
-  {{ partial "google-analytics-gtag-async.html" .context }}
-{{- end -}}
