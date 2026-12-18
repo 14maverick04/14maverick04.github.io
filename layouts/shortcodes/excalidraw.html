@@ -1,0 +1,27 @@
+{{- /*
+  Read-only, pan/zoomable Excalidraw drawing.
+
+  Usage:
+    {{< excalidraw src="/diagrams/foo.excalidraw.md" >}}
+    {{< excalidraw src="/diagrams/foo.excalidraw" height="400px" title="Request flow" >}}
+
+  src accepts an Obsidian .excalidraw.md file (compressed or not) or a plain
+  .excalidraw JSON file. Keep drawings under static/ so Hugo serves them as-is
+  instead of rendering them as pages.
+*/ -}}
+{{- $src := .Get "src" -}}
+{{- if not $src }}{{ errorf "excalidraw shortcode: missing src in %s" .Position }}{{ end -}}
+{{- $title := .Get "title" | default "Excalidraw drawing" -}}
+<figure class="excalidraw-embed">
+  <div
+    class="excalidraw-embed__canvas"
+    data-excalidraw-src="{{ $src | relURL }}"
+    style="height: {{ .Get "height" | default "500px" | safeCSS }}"
+    role="img"
+    aria-label="{{ $title }}"
+  >
+    <p class="excalidraw-embed__status">Loading drawing…</p>
+  </div>
+  {{- with .Get "title" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
+<script type="module" src="{{ "js/excalidraw-embed.js" | relURL }}"></script>
