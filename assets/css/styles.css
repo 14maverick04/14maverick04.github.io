@@ -16,3 +16,29 @@ font-family: "Fira Mono", "JetBrains Mono", "Menlo", "Consolas", "Monaco", "Sour
   background-color: #464646;
   border: 1px solid #464646;
 }
+
+/* Excalidraw shortcode (layouts/shortcodes/excalidraw.html) */
+.excalidraw-embed {
+  margin: 1.5rem 0;
+}
+.excalidraw-embed__canvas {
+  position: relative;
+  border: 1px solid rgba(127, 127, 127, 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+/* Short or narrow embeds get Excalidraw's phone layout, whose bottom bar holds
+   only a menu with nothing useful in view mode and covers the drawing. */
+.excalidraw-embed .excalidraw .App-bottom-bar {
+  display: none;
+}
+.excalidraw-embed__status {
+  padding: 1rem;
+  opacity: 0.6;
+}
+.excalidraw-embed figcaption {
+  text-align: center;
+  font-size: 0.85em;
+  opacity: 0.7;
+  margin-top: 0.4rem;
+}

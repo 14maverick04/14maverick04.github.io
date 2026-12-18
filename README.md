@@ -130,6 +130,51 @@ real content.
 
 ---
 
+## Embedding an Excalidraw drawing
+
+The `excalidraw` shortcode shows a drawing as a read-only canvas that readers
+can pan and zoom. It reads an Obsidian `.excalidraw.md` file (compressed or
+not) or a plain `.excalidraw` file exported from excalidraw.com.
+
+1. Put the drawing under `static/diagrams/`, e.g.
+   `static/diagrams/my-diagram.excalidraw.md`. Keep it out of `content/`, or
+   Hugo publishes it as a page of raw, compressed text. Files under `static/`
+   are served as-is.
+
+2. Add the shortcode where the drawing should appear in a note:
+
+   ```markdown
+   {{< excalidraw src="/diagrams/my-diagram.excalidraw.md" >}}
+   ```
+
+   Optional parameters:
+
+   | Parameter | Default | Purpose |
+   |-----------|---------|---------|
+   | `src`     | (required) | Path of the drawing, starting from `static/` |
+   | `height`  | `500px` | Height of the canvas. Below about `500px`, Excalidraw switches to its compact phone layout |
+   | `title`   | none    | Caption under the drawing, also used as its accessible label |
+
+   ```markdown
+   {{< excalidraw src="/diagrams/my-diagram.excalidraw.md" title="Request flow" height="400px" >}}
+   ```
+
+3. Preview with `hugo server -D` and open the note. The drawing zooms to fit
+   its box and follows the site's light/dark switch.
+
+Notes:
+
+- The viewer loads React and Excalidraw (about 1 MB+) from the
+  [esm.sh](https://esm.sh) CDN, only on pages that use the shortcode.
+- Images pasted into a drawing in Obsidian don't show. Obsidian stores them as
+  links to separate files in the vault rather than inside the drawing.
+- `content/note/excalidraw-test.md` (a draft) is a working reference using
+  `static/diagrams/excalidraw-test.excalidraw.md`.
+- Code: `layouts/shortcodes/excalidraw.html`, `static/js/excalidraw-embed.js`,
+  and the `.excalidraw-embed` rules in `assets/css/styles.css`.
+
+---
+
 ## How it fits together
 
 - `quarto render` → executes `.qmd` code → writes plain `.md`
