@@ -168,8 +168,6 @@ Notes:
   [esm.sh](https://esm.sh) CDN, only on pages that use the shortcode.
 - Images pasted into a drawing in Obsidian don't show. Obsidian stores them as
   links to separate files in the vault rather than inside the drawing.
-- `content/note/excalidraw-test.md` (a draft) is a working reference using
-  `static/diagrams/excalidraw-test.excalidraw.md`.
 - Code: `layouts/shortcodes/excalidraw.html`, `static/js/excalidraw-embed.js`,
   and the `.excalidraw-embed` rules in `assets/css/styles.css`.
 
